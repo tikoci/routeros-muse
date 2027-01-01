@@ -166,6 +166,11 @@ export type ServeOpts = {
 	 */
 	allowOpenCdb?: boolean;
 	/**
+	 * Extra `muse serve` args for every spawn. Tests only (T179): the
+	 * echo host gets its model catalog this way.
+	 */
+	museArgs?: string[];
+	/**
 	 * Override for the package tool bundle (T51, D26): tests point at a
 	 * stub bin dir. Defaults to the package's own node_modules/.bin.
 	 */
@@ -1240,6 +1245,7 @@ export async function startServer(opts: ServeOpts): Promise<ServerHandle> {
 	// T171: latch at boot. Saving never changes a running worker or turn.
 	const disableSandboxApplied = readDisableSandbox(opts.dataHome);
 	if (disableSandboxApplied) mspExtraArgs.push("--disable-sandbox");
+	if (opts.museArgs) mspExtraArgs.push(...opts.museArgs);
 	function sandboxSettings() {
 		const disableSandbox = readDisableSandbox(opts.dataHome);
 		return {
