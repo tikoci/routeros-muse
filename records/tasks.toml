@@ -1833,3 +1833,25 @@ acceptance = "README on main shows both screenshots; CI green."
 blocked_by = []
 agent = "claude"
 updated = "2026-11-04"
+
+[[task]]
+id = "T179"
+title = "Echo tests supply their model catalog through muse's model_catalog setting"
+status = "done"
+detail = "The Test suite check went red on every branch, main included, once CI installed muse 1.4.15 or later: three tests (msp model catalog; serve control routes; serve stats) seed a catalog file into the muse data home, and muse no longer reads it. Test-only: a signed-in worker still gets the live catalog. Fix: tests/helpers/catalog.ts passes the same fixture rows as -c model_catalog=[...]; startServer takes a tests-only museArgs, because the server rewrites its private settings.json before every spawn (D44)."
+evidence = "CI: run 41956976611 green on muse 1.4.14, 43064905120 (1.4.15), 44354944598 (1.4.23) and 53070365098 (main, 2027-01-01) red. Local, muse 1.5.5, echo host, isolated homes: seeded file only -> model/list source bundledCatalog, models []; -c model_catalog=<fixture rows> -> source configCatalog with the rows, and session/contextUsage windowTokens 1007997 after a turn. Signed-in meta host with an isolated data home -> source providerCatalog. Signed-out HOME, bun test tests/serve.test.ts -t 'computed context': fails on main, passes with the fix."
+acceptance = "Test suite green in CI on the current muse release."
+blocked_by = []
+agent = "claude"
+updated = "2027-01-01"
+
+[[task]]
+id = "T180"
+title = "Serve stats test sees one message when the developer is signed in to muse"
+status = "needed"
+detail = "Local only, found while fixing T179. With a signed-in HOME on muse 1.5.5, the echo-provider test 'serve > stats carries computed context, msgs, and tokens' stays at msgs 1 for its whole 10 s window; with a signed-out HOME (what CI has) it passes. Same on main without the T179 change. Cause unknown: check whether the echo turn stalls when auth.json is linked into the private home, and whether the app is affected or only the test."
+evidence = "HOME=<real, signed in> bun test tests/serve.test.ts -t 'computed context' -> Expected >= 2, Received 1, on main 13a705a and on the T179 branch; HOME=<empty dir> on the T179 branch -> 1 pass."
+acceptance = "The cause is known and recorded; the test passes signed in and signed out."
+blocked_by = []
+agent = ""
+updated = "2027-01-01"

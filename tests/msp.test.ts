@@ -8,6 +8,7 @@ import { have } from "../src/lib/run";
 import { toolEnv } from "../src/lib/tools";
 import { uiMcpServers } from "../src/mcp/ui-tools";
 import { MspClient, MspError } from "../src/msp/client";
+import { catalogArgs } from "./helpers/catalog";
 import { cleanupTmpdirs, mktmp } from "./helpers/tmp";
 
 afterAll(cleanupTmpdirs);
@@ -208,6 +209,7 @@ describe("msp echo hello-world", () => {
 				provider: "echo",
 				museHome: home,
 				mcpServers: testMcp(),
+				extraArgs: catalogArgs(),
 			});
 			try {
 				await c.sessionStart({ workspaceRoot: ws, approvalMode: "allowAll" });
