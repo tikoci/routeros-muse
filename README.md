@@ -9,10 +9,17 @@ it, watch it work, and view what it renders.
 Built on the tikoci trilogy: [quickchr](https://github.com/tikoci/quickchr)
 (disposable CHR twins), [centrs](https://github.com/tikoci/centrs)
 (device access plus credentials), [rosetta](https://github.com/tikoci/rosetta)
-(RouterOS knowledge). Started as a hackathon demo; now growing into a
-real owner tool.
+(RouterOS knowledge).
 
-Status: **preview**. Expect rough edges; nothing here is finished.
+> [!NOTE]
+> Status: **proof of concept**. routeros-muse started as a hackathon demo
+> and is an experiment in the user experience around tools like tikoci's:
+> what it could look like to manage a network like code, with an agent
+> beside you. It still has rough edges, and nothing here is finished.
+>
+> The current line of work is
+> [app-t3code](https://github.com/tikoci/app-t3code), which runs T3 Code on
+> RouterOS and grew out of what we learned here.
 
 ![The agent checking an unreachable router: centrs tool calls in the chat, the device chip on the prompt, and the quickchr twins panel on the right](docs/screenshots/chat-and-twins.png)
 
@@ -70,7 +77,7 @@ password (see `docs/design/t39-auth-design.md`).
 ## How it uses the three tools
 
 `package.json` pins `@tikoci/quickchr`, `@tikoci/centrs`, and
-`@tikoci/rosetta`, all three on the `next` tag during preview (this
+`@tikoci/rosetta`, all three on the `next` tag (this
 checkout's lockfile resolves centrs to `0.1.9`; Status shows the
 installed versions). The bootstrap and
 the server front the package's own `node_modules/.bin` on PATH for
