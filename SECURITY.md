@@ -8,8 +8,8 @@ are per change (the records name them).
 ## 1. Scope and status
 
 routeros-muse is a local-first RouterOS network workspace plus web UI,
-published as a **preview** (0.x: interfaces and defaults may still
-change). The threat model is loopback-first: one owner on their own
+published as a **proof of concept** (0.x: interfaces and defaults may
+still change). The threat model is loopback-first: one owner on their own
 machine (T63 defers hardening past that).
 
 ## 2. Reporting a vulnerability

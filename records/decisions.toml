@@ -450,3 +450,14 @@ outcome = ""
 blocked_by = []
 agent = ""
 updated = "2026-11-04"
+
+[[decision]]
+id = "D56"
+title = "Project status: proof of concept, app-t3code is the current line of work"
+status = "decided"
+detail = "The README called routeros-muse a preview that was growing into a real owner tool, which no longer matches where the work is going."
+decided = "2026-12-31"
+outcome = "Developer 2026-12-31: describe routeros-muse as a proof of concept and an experiment in the UX around tools like tikoci's, managing networks like code. app-t3code is the current line of work and stems from what was learned here. README and SECURITY.md say so."
+blocked_by = []
+agent = ""
+updated = "2026-12-31"
