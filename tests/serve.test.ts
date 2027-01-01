@@ -34,6 +34,7 @@ import {
 	lanUrls,
 	startServer,
 } from "../src/serve/server";
+import { catalogArgs } from "./helpers/catalog";
 import { cleanupTmpdirs, mktmp } from "./helpers/tmp";
 
 afterAll(cleanupTmpdirs);
@@ -824,6 +825,7 @@ describe("serve", () => {
 				workspace: makeWorkspace(),
 				provider: "echo",
 				museHome: makeHome(),
+				museArgs: catalogArgs(),
 			});
 			try {
 				const catalog = (await (
@@ -902,6 +904,7 @@ describe("serve", () => {
 				workspace: makeWorkspace(),
 				provider: "echo",
 				museHome: makeHome(),
+				museArgs: catalogArgs(),
 			});
 			try {
 				await fetch(`${srv.url}api/chat/send`, {
